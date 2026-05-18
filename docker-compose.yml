@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  webserver:
+    build: .
+    container_name: ladpage-web
+    ports:
+      # Puerto 8080 en la maquina host para evitar conflicto con el puerto 3000
+      - "8080:80"
+    volumes:
+      # Sincroniza cambios locales en tiempo real
+      - .:/usr/share/nginx/html
+    restart: always

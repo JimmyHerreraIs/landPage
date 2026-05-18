@@ -1,0 +1,6 @@
+# Ignorar archivos locales innecesarios en el contenedor
+.git
+.gitignore
+.claude
+README.md
+plan_migracion.md

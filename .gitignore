@@ -1,0 +1,6 @@
+# Ignorar carpetas del sistema e historiales
+.claude/
+.idea/
+.vscode/
+Thumbs.db
+Desktop.ini

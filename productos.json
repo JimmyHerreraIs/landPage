@@ -1,0 +1,97 @@
+{
+  "_info": {
+    "version": "1.1",
+    "descripcion": "Catálogo de productos MisFotos",
+    "como_agregar": "Añade un nuevo objeto dentro del array 'productos'. El campo 'id' debe ser único y consecutivo. Copia la estructura de cualquier producto existente como plantilla.",
+    "campos_requeridos": ["id", "nombre", "descripcion", "precioBase", "badge", "imagenes", "especificaciones"]
+  },
+
+  "productos": [
+
+    {
+      "id": 1,
+      "nombre": "Classic Photo Book",
+      "descripcion": "Un libro fotográfico atemporal con tapa dura premium. Ideal para preservar recuerdos familiares, viajes y momentos especiales. Impresión de alta resolución en papel satinado de 200gsm.",
+      "precioBase": 29.99,
+      "badge": "CUSTOM BOOK",
+      "imagenes": [
+        "imagenes/Producto1.jpg",
+        "imagenes/Album.jpg"
+      ],
+      "especificaciones": {
+        "paginas": 20,
+        "tamaño": "8×8 in",
+        "tapa": "Tapa Dura"
+      }
+    },
+
+    {
+      "id": 2,
+      "nombre": "Lay Flat Album",
+      "descripcion": "Álbum panorámico con apertura completa 180°. Las páginas se extienden sin corte en el lomo, perfecto para fotos de paisajes y bodas. Papel de 170gsm con acabado brillante.",
+      "precioBase": 44.99,
+      "badge": "BEST SELLER",
+      "imagenes": [
+        "imagenes/Producto3.jpg",
+        "imagenes/Producto7.jpg"
+      ],
+      "especificaciones": {
+        "paginas": 40,
+        "tamaño": "10×10 in",
+        "tapa": "Tapa Blanda"
+      }
+    },
+
+    {
+      "id": 3,
+      "nombre": "Travel Journal",
+      "descripcion": "Diario de viaje personalizado con páginas combinadas: rayadas para notas y en blanco para bocetos. Tapa blanda flexible, ideal para llevar en la mochila. Papel libre de ácido 120gsm.",
+      "precioBase": 19.99,
+      "badge": "NEW",
+      "imagenes": [
+        "imagenes/Producto5.jpg",
+        "imagenes/Apoyo4.jpg"
+      ],
+      "especificaciones": {
+        "paginas": 60,
+        "tamaño": "5×7 in",
+        "tapa": "Tapa Blanda"
+      }
+    },
+
+    {
+      "id": 4,
+      "nombre": "Wedding Album",
+      "descripcion": "El álbum de bodas de lujo que durará generaciones. Tapa dura con estampado en papel laminado y tela, impresión en papel de 300gsm con acabado satinado. Incluye caja de regalo.",
+      "precioBase": 89.99,
+      "badge": "PREMIUM",
+      "imagenes": [
+        "imagenes/Producto6.jpg",
+        "imagenes/Producto3.jpg"
+      ],
+      "especificaciones": {
+        "paginas": 80,
+        "tamaño": "12×12 in",
+        "tapa": "Tapa Dura"
+      }
+    },
+
+    {
+      "id": 5,
+      "nombre": "Mini Pocket Book",
+      "descripcion": "Versión compacta y económica para regalar. Perfecto para series de fotos de eventos, cumpleaños o graduaciones. Papel mate 150gsm con espiral metálica.",
+      "precioBase": 12.99,
+      "badge": "SALE",
+      "imagenes": [
+        "imagenes/Producto4.jpg",
+        "imagenes/Apoyo2.jpg"
+      ],
+      "especificaciones": {
+        "paginas": 20,
+        "tamaño": "4×4 in",
+        "tapa": "Espiral"
+      }
+    }
+
+  ]
+}

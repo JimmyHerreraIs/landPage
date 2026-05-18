@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MisFotos — Álbumes &amp; Libros Personalizados</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Capa de fondo fija — script.js hace cross-fade entre imágenes al hacer scroll -->
+  <div id="sceneBg" aria-hidden="true"></div>
+
+  <!-- ============================
+       HEADER
+  ============================= -->
+  <header class="site-header">
+    <div class="header-inner container">
+      <a href="#" class="logo" aria-label="MisFotos — Inicio">
+        <img src="LOGO.svg" alt="MisFotos" class="logo-img" />
+      </a>
+
+      <nav class="nav-primary" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li class="nav-item nav-item--active"><a href="#products" class="nav-link">Products</a></li>
+          <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
+          <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switcher">
+          <button class="lang-btn lang-btn--active" data-lang="en">EN</button>
+          <span class="lang-divider">|</span>
+          <button class="lang-btn" data-lang="es">ES</button>
+        </div>
+        <button class="btn btn--icon cart-btn" aria-label="Cart">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          <span class="cart-count">0</span>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false">
+          <span class="hamburger__bar"></span>
+          <span class="hamburger__bar"></span>
+          <span class="hamburger__bar"></span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Navegación móvil (hamburger) -->
+  <nav class="mobile-nav" id="mobileNav" aria-label="Navegación móvil">
+    <ul class="mobile-nav__list">
+      <li><a href="#products" class="mobile-nav__link">Products</a></li>
+      <li><a href="#about"    class="mobile-nav__link">About</a></li>
+      <li><a href="#contact"  class="mobile-nav__link">Contact</a></li>
+    </ul>
+    <div class="mobile-nav__lang">
+      <button class="lang-btn" data-lang="en">EN</button>
+      <span class="lang-divider">|</span>
+      <button class="lang-btn" data-lang="es">ES</button>
+    </div>
+  </nav>
+
+  <!-- ============================
+       HERO / SEARCH
+  ============================= -->
+  <section class="hero" id="hero">
+    <div class="hero-inner container">
+      #Nombre de MisFotos
+      <h1 class="hero-title">Mis Fotos</h1>
+      <p class="hero-subtitle">Browse our collection of fully personalized photo books, journals & more.</p>
+
+      <form class="search-form" role="search">
+        <div class="search-field">
+          <svg class="search-icon icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search products..."
+            aria-label="Search products"
+          />
+        </div>
+        <button type="submit" class="btn btn--primary search-btn">Search</button>
+      </form>
+
+      <div class="filter-tags">
+        #Botones de las clases
+        <button class="tag tag--active">All</button>
+        <button class="tag">Photo Books</button>
+        <button class="tag">Journals</button>
+        <button class="tag">Calendars</button>
+        <button class="tag">Hard Cover</button>
+        <button class="tag">Soft Cover</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       PRODUCT SELECTOR (desde JSON)
+  ============================= -->
+  <section class="product-selector" id="productSelector">
+    <div class="container">
+      <p class="selector-label">Selecciona un producto</p>
+      <div class="selector-strip" id="selectorStrip">
+        <!-- script.js renderiza las tarjetas desde productos.json -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       PRODUCTS SECTION
+  ============================= -->
+  <main class="products-section" id="products">
+    <div class="container">
+
+      <!-- Toolbar -->
+      <div class="products-toolbar">
+        <p class="products-count"><span id="count">24</span> products found</p>
+        <div class="toolbar-controls">
+          <select class="sort-select" aria-label="Sort products">
+            <option value="popular">Most Popular</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="newest">Newest</option>
+          </select>
+          <div class="view-toggle">
+            <button class="view-btn view-btn--active" data-view="grid" aria-label="Grid view">
+              <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+                <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+              </svg>
+            </button>
+            <button class="view-btn" data-view="list" aria-label="List view">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/>
+                <line x1="8" y1="18" x2="21" y2="18"/>
+                <line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/>
+                <line x1="3" y1="18" x2="3.01" y2="18"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Layout: Gallery + Detail Panel -->
+      <div class="products-layout">
+
+        <!-- LEFT: Product Grid — renderizado por script.js desde productos.json -->
+        <section class="gallery" id="galleryGrid" aria-label="Product gallery">
+          <!-- JS inyecta las tarjetas aquí -->
+        </section>
+        <!-- END Gallery -->
+
+        <!-- RIGHT: Product Detail Panel — renderizado por script.js -->
+        <aside class="detail-panel" id="detailPanel" aria-label="Product details">
+          <!-- Barra superior del bottom-sheet (solo visible en móvil) -->
+          <div class="panel-topbar">
+            <div class="panel-topbar__handle"></div>
+            <button class="sheet-close" id="sheetClose" aria-label="Cerrar detalle">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6"  y1="6" x2="18" y2="18"/>
+              </svg>
+            </button>
+          </div>
+          <div class="detail-panel__inner" id="panelInner">
+            <div class="panel-placeholder">Cargando productos…</div>
+          </div>
+        </aside>
+        <!-- END Detail Panel -->
+
+      </div>
+      <!-- END products-layout -->
+
+      <!-- Pagination -->
+      <nav class="pagination" aria-label="Products pagination">
+        <button class="page-btn" aria-label="Previous page" disabled>&#8592;</button>
+        <button class="page-btn page-btn--active">1</button>
+        <button class="page-btn">2</button>
+        <button class="page-btn">3</button>
+        <span class="page-ellipsis">…</span>
+        <button class="page-btn">8</button>
+        <button class="page-btn" aria-label="Next page">&#8594;</button>
+      </nav>
+
+    </div>
+  </main>
+
+  <!-- ============================
+       FOOTER
+  ============================= -->
+  <footer class="site-footer" id="contact">
+    <div class="footer-inner container">
+      <div class="footer-brand">
+        <img src="LOGO.svg" alt="MisFotos" class="footer-logo" />
+        <p class="footer-tagline">Álbumes &amp; libros personalizados.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <ul class="footer-nav__list">
+          <li><a href="#" class="footer-nav__link">Products</a></li>
+          <li><a href="#" class="footer-nav__link">About</a></li>
+          <li><a href="#" class="footer-nav__link">Contact</a></li>
+          <li><a href="#" class="footer-nav__link">Privacy Policy</a></li>
+        </ul>
+      </nav>
+      <p class="footer-copy">&copy; 2026 BookBrand. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Fondo oscuro del bottom-sheet -->
+  <div class="sheet-backdrop" id="sheetBackdrop" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
