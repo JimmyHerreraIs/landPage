@@ -1,0 +1,149 @@
+================================================================================
+  GUIA RAPIDA — COMO CAMBIAR TITULOS Y TEXTOS DE LA PAGINA
+  (Puedes borrar este archivo cuando ya no lo necesites)
+================================================================================
+
+
+────────────────────────────────────────────────────────────────────────────────
+1. NOMBRE DEL SITIO Y TITULO DE LA PESTANA DEL NAVEGADOR
+   Archivo: index.html  |  Línea aprox. 5
+────────────────────────────────────────────────────────────────────────────────
+
+  Busca esta línea:
+    <title>MisFotos — Álbumes & Libros Personalizados</title>
+
+  Cambia el texto entre <title> y </title>.
+  Ejemplo:
+    <title>Mi Tienda — Fotos y Recuerdos</title>
+
+
+────────────────────────────────────────────────────────────────────────────────
+2. TITULO GRANDE DEL HERO (el que aparece grande al centro)
+   Archivo: index.html  |  Línea aprox. 55
+────────────────────────────────────────────────────────────────────────────────
+
+  Busca:
+    <h1 class="hero-title">Mis Fotos</h1>
+
+  Cambia "Mis Fotos" por lo que quieras.
+  Ejemplo:
+    <h1 class="hero-title">FotoMoments</h1>
+
+
+────────────────────────────────────────────────────────────────────────────────
+3. SUBTITULO DEL HERO (la línea pequeña debajo del título)
+   Archivo: index.html  |  Línea aprox. 56
+────────────────────────────────────────────────────────────────────────────────
+
+  Busca:
+    <p class="hero-subtitle">Browse our collection of fully personalized...</p>
+
+  Cambia el texto que está entre <p ...> y </p>.
+
+
+────────────────────────────────────────────────────────────────────────────────
+4. BOTONES DE CATEGORIA / FILTROS
+   Archivo: index.html  |  Línea aprox. 74-81
+────────────────────────────────────────────────────────────────────────────────
+
+  Busca el bloque:
+    <div class="filter-tags">
+      <button class="tag tag--active">All</button>
+      <button class="tag">Photo Books</button>
+      ...
+    </div>
+
+  Cambia el texto de cada botón. Para agregar uno nuevo copia una línea:
+    <button class="tag">Nuevo Filtro</button>
+
+  Para quitar uno, borra la línea completa del <button>.
+
+
+────────────────────────────────────────────────────────────────────────────────
+5. NOMBRES, DESCRIPCIONES Y PRECIOS DE PRODUCTOS  ← el más usado
+   Archivo: productos.json
+────────────────────────────────────────────────────────────────────────────────
+
+  Cada producto tiene esta estructura:
+
+    {
+      "id": 1,
+      "nombre": "Classic Photo Book",        ← nombre que aparece en la tarjeta
+      "descripcion": "Un libro fotográfico...",  ← texto del panel lateral
+      "precioBase": 29.99,                   ← precio base en dólares
+      "badge": "CUSTOM BOOK",                ← etiqueta (NEW / SALE / BEST SELLER / PREMIUM)
+      "imagenes": [
+        "imagenes/Producto1.jpg",
+        "imagenes/Album.jpg"
+      ],
+      "especificaciones": {
+        "paginas": 20,
+        "tamaño": "8×8 in",
+        "tapa": "Tapa Dura"
+      }
+    }
+
+  REGLAS para no romper el archivo:
+  - Las comas entre productos son obligatorias (excepto en el último).
+  - Los textos van entre comillas dobles "así".
+  - El precioBase es un número sin comillas (29.99, no "29.99").
+  - Si no quieres badge, pon:  "badge": null
+
+  Para quitar una etiqueta de producto, cambia el badge a null:
+    "badge": null
+
+
+────────────────────────────────────────────────────────────────────────────────
+6. LINKS DE NAVEGACION (Products / About / Contact)
+   Archivo: index.html  |  Línea aprox. 25-29  y  también en el menú móvil
+────────────────────────────────────────────────────────────────────────────────
+
+  Header (escritorio):
+    <li class="nav-item nav-item--active"><a href="#products" ...>Products</a></li>
+    <li class="nav-item"><a href="#about" ...>About</a></li>
+    <li class="nav-item"><a href="#contact" ...>Contact</a></li>
+
+  Menú móvil (hamburger) — busca el bloque <nav class="mobile-nav">:
+    <a href="#products" class="mobile-nav__link">Products</a>
+    <a href="#about"    class="mobile-nav__link">About</a>
+    <a href="#contact"  class="mobile-nav__link">Contact</a>
+
+  Cambia el texto visible (lo que está entre > y </a>).
+  Cambia el href="#..." si quieres que apunte a otra sección.
+
+
+────────────────────────────────────────────────────────────────────────────────
+7. FOOTER — tagline y copyright
+   Archivo: index.html  |  Línea aprox. 183-196
+────────────────────────────────────────────────────────────────────────────────
+
+  Tagline (texto pequeño bajo el logo):
+    <p class="footer-tagline">Álbumes & libros personalizados.</p>
+
+  Copyright:
+    <p class="footer-copy">© 2026 BookBrand. All rights reserved.</p>
+
+  Cambia el texto entre <p ...> y </p>.
+
+
+────────────────────────────────────────────────────────────────────────────────
+8. TEXTO DEL PLACEHOLDER DE BUSQUEDA
+   Archivo: index.html  |  Línea aprox. 67
+────────────────────────────────────────────────────────────────────────────────
+
+  Busca:
+    placeholder="Search products..."
+
+  Cámbialo por el texto que quieras mostrar en el campo vacío.
+
+
+────────────────────────────────────────────────────────────────────────────────
+CONSEJOS RAPIDOS
+────────────────────────────────────────────────────────────────────────────────
+
+  - Usa Ctrl+F en tu editor para buscar el texto exacto que quieres cambiar.
+  - Guarda el archivo y recarga la página en el navegador para ver el cambio.
+  - Si algo se ve raro después de editar productos.json, revisa que no falte
+    ninguna coma o comilla. Puedes validarlo en: https://jsonlint.com
+
+================================================================================
